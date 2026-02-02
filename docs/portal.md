@@ -19,7 +19,7 @@ You may need to click the `reset` button on your board after starting `minicom`.
 
 Follow the instructions until you can enter a command.  
 _Typing `help` is always a good starting point!_  
-![hackingtool prompt](./images/hackingtool.png)
+<img src="./images/hackingtool.png" alt="hackingtool prompt" width="400" />
 
 In this guide, we will only focus on the `cportal` feature, leaving the rest for you to explore.
 
@@ -31,7 +31,7 @@ Now that you have the board, a tool to flash your board and the hackingtool code
 Be creative!
 
 Here is an example of an Epitech portal  
-![Captive portal](./images/portal.png)
+<img src="./images/portal.png" alt="Captive portal" width="300" />
 
 ### Why does it work
 
