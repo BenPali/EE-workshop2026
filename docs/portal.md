@@ -10,6 +10,8 @@
 - Laptop A
 - Victim connecting through the portal
 
+> **Note:** This attack can also be performed with just a Linux laptop using tools like [wifiphisher](https://github.com/wifiphisher/wifiphisher), or more advanced: [nodogsplash](https://github.com/nodogsplash/nodogsplash), [Wifipumpkin3](https://github.com/P0cL4bs/wifipumpkin3).
+
 ### Steps
 
 Flash your ESP32 with [Hackingtool](https://github.com/Kl0ibi/esp32_hackingtool). For this flash, it is recommended to follow the README file: using the esp idf toolchain (version 4.3.2) or [esptool](https://github.com/espressif/esptool).
@@ -30,6 +32,8 @@ The ESP32 board will now turn into a captive WiFi portal and log credentials of 
 Now that you have the board, a tool to flash your board and the hackingtool code, why don't you try creating another portal?  
 Be creative!
 
+**Tip for a convincing portal:** use web scraping techniques or tools, usually `wget` gets most of the job done, otherwise tools like [SingleFile CLI](https://github.com/gildas-lormeau/single-file-cli) allow to copy an entire page into a single html file.
+
 Here is an example of an Epitech portal  
 <img src="./images/portal.png" alt="Captive portal" width="300" />
 
@@ -41,8 +45,6 @@ When the user tries to send their credentials to login, the ESP32 logs everythin
 ### How to protect yourself?
 
 Here are some ways to protect yourself from such attacks:
-
-- **Verify the network** is the official network you are trying to connect to. In case of doubt, ask a staff member.
 
 - **Avoid entering credentials** in WiFi portals. If you have no choice but to enter some, use throwaway emails.
 

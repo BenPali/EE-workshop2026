@@ -1,4 +1,4 @@
-# Recovering a WiFi password from a router
+# Cracking a weak WiFi password on WPA/WPA2
 
 **Presented by Benoît Palignac** - benoit2.palignac@epitech.eu
 
@@ -45,6 +45,8 @@ Session..........: hashcat
 Status...........: Cracked
 ```
 
+> **Note:** If the wordlist bruteforce is unsuccessful, you may try running it again with some rule modifiers. If it's still unsuccessful, bruteforcing won't be your best bet to get in, social engineering or other attacks could be more successful
+
 ### Why does it work
 
 When a device connects to a WPA/WPA2 network, it performs a 4-way handshake with the router in order to prove the device knows the password. This attack exploits this part of the protocol by forcing a disconnect (with the deauth attack), we can then capture the reconnection handshakes. With the use of some extra tools (hcxpcapngtool, hashcat), it's possible to recover the password.
@@ -55,7 +57,7 @@ Here are some ways to protect yourself from such attacks:
 
 - **Use a strong, unique password**: Avoid common passwords. A random 12+ character password would take from 1000 years (only lowercase letters) to 6.8 billion years (full ASCII)
 
-- **Use 5GHz**: Many attack tools (including most ESP32 boards) only support 2.4GHz.
+- **Use 5GHz**: Many attack tools (including most ESP32 boards) only support 2.4GHz. 5GHz tools exist but are at least 4 times as expensive.
 
 - **Use WPA3**: WPA3 uses Simultaneous Authentication of Equals (SAE), where handshake is unique, making the attack detailed here obsolete.
 

@@ -13,7 +13,9 @@
 
 ### Demonstrating HTTP Insecurity
 
-In this example, we will show how HTTP is **NOT** secure as it does not encrypt the data.
+In this example, we will show how HTTP is **NOT** secure as it does not encrypt the data **on the wire**. This means anyone on the same network can read the traffic in plaintext.
+
+> **Note:** It is possible to rely on HTTP if you perform end-to-end encryption at the application level, ciphering the data before it leaves your device.
 
 Identify your network interface by running `ip a`. Your interface should be `state UP` and have an IP address.
 
@@ -30,7 +32,7 @@ Looking in the bytes of this packet, we can observe two fields containing our cr
 
 ![Credentials are visible in plaintext](./images/wireshark_creds.png)
 
-Having found this, means we successfully sniffed credentials out of an unsafe network packet!
+Having found this means we successfully sniffed credentials out of an unsafe network packet!
 
 ---
 
@@ -107,9 +109,12 @@ The IP forwarding allows the seamless packet distribution between the router and
 Here are some ways to protect yourself from such attacks:
 - **Use HTTPS**: The end-to-end encryption makes packet sniffing possible, but unreadable.
 
-- **Never fill any sensitive information** when using an HTTP website (credentials, bank details, ...).
+- **HTTPS Pinning**: Applications can "pin" a specific certificate, preventing MITM attacks even if an attacker has a valid certificate. This is common in mobile apps and something to bypass when reverse engineering.
 
-- **Use a VPN**: it encrypts traffic from your device.
+- **Never fill any sensitive information** when using an HTTP website (credentials, bank details, ...). Note that most modern browsers like Chrome warn you or block form submissions on HTTP pages.
+
+
+- **Use a VPN**: it encrypts traffic from your device. However it shifts the problem as your traffic now relies on your VPN provider instead of your local network.
 
 ---
 
